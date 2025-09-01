@@ -10,6 +10,9 @@ vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
 
+vim.keymap.set("n", "<leader>m", ":make<CR>")
+vim.keymap.set("n", "<leader>mr", ":make run<CR>")
+
 vim.keymap.set("n", "<leader>tsp", ":TransparentToggle<CR>")
 
 vim.keymap.set('n', '<Tab>', '>>_')
