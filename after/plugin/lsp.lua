@@ -1,9 +1,9 @@
 local lsp = require('lsp-zero')
 
 lsp.preset('recommended')
--- lsp.ensure_installed({
--- 	'rust_analyzer'
--- })
+
+lsp.configure('zls', {})
+lsp.configure('ada_ls', {})
 
 lsp.configure("rust_analyzer", {
     settings = {
