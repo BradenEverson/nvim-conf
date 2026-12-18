@@ -1,4 +1,5 @@
 require("bradeneverson.remap")
+require("bradeneverson.lazy")
 require("bradeneverson.set")
 require("bradeneverson.format")
 require("bradeneverson.split")

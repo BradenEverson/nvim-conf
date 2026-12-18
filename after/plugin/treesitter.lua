@@ -1,19 +1,29 @@
-require'nvim-treesitter.configs'.setup {
-  -- A list of parser names, or "all" (the five listed parsers should always be installed)
-  ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "rust", "python" },
+-- nvim-treesitter (main branch). Highlighting itself is built into Neovim;
+-- this plugin installs parsers and queries.
+local ts = require("nvim-treesitter")
 
-  -- Install parsers synchronously (only applied to `ensure_installed`)
-  sync_install = false,
+-- Always-installed parsers (no-op if already installed)
+ts.install({ "c", "lua", "vim", "vimdoc", "query", "rust", "python" })
 
-  -- Automatically install missing parsers when entering buffer
-  -- Recommendation: set to false if you don't have `tree-sitter` CLI installed locally
-  auto_install = true,
+-- Start highlighting on every filetype that has a parser, installing
+-- missing parsers automatically (same as the old auto_install = true).
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("bradeneverson_treesitter", { clear = true }),
+  callback = function(args)
+    local buf = args.buf
+    local lang = vim.treesitter.language.get_lang(args.match)
+    if not lang then return end
 
-  ---- If you need to change the installation directory of the parsers (see -> Advanced Setup)
-  -- parser_install_dir = "/some/path/to/store/parsers", -- Remember to run vim.opt.runtimepath:append("/some/path/to/store/parsers")!
-
-  highlight = {
-    enable = true, 
-    additional_vim_regex_highlighting = false,
-  },
-}
+    if vim.treesitter.language.add(lang) then
+      pcall(vim.treesitter.start, buf, lang)
+    elseif vim.tbl_contains(ts.get_available(), lang) then
+      ts.install(lang):await(function()
+        vim.schedule(function()
+          if vim.api.nvim_buf_is_valid(buf) then
+            pcall(vim.treesitter.start, buf, lang)
+          end
+        end)
+      end)
+    end
+  end,
+})

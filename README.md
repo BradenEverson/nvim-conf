@@ -2,11 +2,10 @@
 ## Created from tutorial by ThePrimeagen
 
 # Setup
-Once installed, run the following command to download Packer on your system:
+Requires Neovim 0.12+, git, a C compiler and the `tree-sitter` CLI (`brew install tree-sitter-cli`).
 
-```bash
-git clone --depth 1 https://github.com/wbthomason/packer.nvim\
- ~/.local/share/nvim/site/pack/packer/start/packer.nvim
-```
+Clone this repo to `~/.config/nvim` and start `nvim`. [lazy.nvim](https://github.com/folke/lazy.nvim)
+bootstraps itself and installs every plugin on first launch 🎉
 
-Then use neovim to move into the `lua/bradeneverson/packer.lua` and run `PackerSync` and yay 🎉
+- `:Lazy` to update/manage plugins (versions are pinned in `lazy-lock.json`)
+- `:Mason` to install language servers
